@@ -209,6 +209,9 @@
   <!-- Background animated starfield / subtle celebration canvas -->
   <canvas id="ambientCanvas" aria-hidden="true"></canvas>
 
+  <!-- Background music (place snowman.mp3 next to index.html in repo root) -->
+  <audio id="bgMusic" src="./snowman.mp3" loop preload="auto"></audio>
+
   <!-- Main responsive centered wrapper -->
   <main class="relative z-10 w-full max-w-md mx-auto">
     <div class="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
@@ -370,6 +373,16 @@
       const choicesGrid = document.getElementById('choicesGrid');
       const summaryList = document.getElementById('summaryList');
       const dots = Array.from(document.querySelectorAll('.step-dot'));
+      const bgMusic = document.getElementById('bgMusic');
+
+      if (bgMusic) {
+        bgMusic.volume = 0.28;
+      }
+
+      function tryPlayMusic() {
+        if (!bgMusic) return;
+        bgMusic.play().catch(() => {});
+      }
 
       // --- Stage Switching ---
       function showStage(stageEl) {
@@ -500,6 +513,7 @@
 
       // --- Event Listeners ---
       startBtn.addEventListener('click', () => {
+        tryPlayMusic();
         renderStep(0);
         showStage(stageGame);
       });
@@ -613,6 +627,7 @@
       window.addEventListener('load', () => {
         resizeCanvas();
         animate();
+        tryPlayMusic();
       });
     })();
   </script>
